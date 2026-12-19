@@ -150,6 +150,8 @@ paths:
       description: |
         Returns a page of the current user's items, newest first (then by id, descending).
         The optional `status` filter keeps only items with that status.
+        The optional `sort` parameter sorts the whole filtered list by rating before paging.
+        Items without a rating are always last. Items with the same rating keep the default order.
       operationId: listMedia
       security:
         - sessionCookie: []
@@ -159,6 +161,15 @@ paths:
           description: Keep only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: |
+            Sort by rating. `rating_asc` puts the lowest rating first, `rating_desc` the highest first.
+            Items without a rating are always last. Values are case sensitive.
+            Without this parameter the default order applies.
+          schema:
+            type: string
+            enum: [rating_asc, rating_desc]
         - name: page
           in: query
           description: Page number, starting at 1.
