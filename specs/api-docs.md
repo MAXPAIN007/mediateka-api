@@ -10,7 +10,7 @@ The document lives in `docs/openapi.yaml`. When an endpoint changes, its descrip
 
 ### Serving
 
-- `GET /docs` shows Swagger UI.
+- `GET /docs` shows Swagger UI. It may redirect to `/docs/` with 301, and `/docs/` then returns 200.
 - `GET /openapi.yaml` returns the OpenAPI document.
 - Both respond without login, in every `NODE_ENV`.
 - Swagger UI works on whatever port the app runs on.
@@ -31,7 +31,10 @@ The document lives in `docs/openapi.yaml`. When an endpoint changes, its descrip
   - `completedAt` is set by the server when an item becomes `completed`.
   - Leaving `completed` clears the rating and `completedAt`.
 - The document describes session cookie auth, and which endpoints need it.
-- Two shared error responses exist: 400 for malformed JSON, and 500 `Internal server error`. Each is attached only to endpoints where it can happen.
+- Shared error responses are documented only where they can happen:
+  - Errors from request body handling are documented for the endpoints that accept a body: `register`, `login`, `POST /media`, `PATCH /media/{id}`. They are 400 for malformed JSON, 413 for a body over 100 KB, and 415 for an unsupported `Content-Encoding`.
+  - 500 `Internal server error` is documented for every endpoint.
+- The text of the `message` for malformed JSON can depend on the Node.js version. The document does not promise this text.
 - `POST /auth/logout` documents 204 as its success response. 204 is a success even without a session, so 401 is not documented. Shared errors are documented for it only if they can really happen.
 - Text in the document is in English.
 
@@ -51,7 +54,7 @@ The document lives in `docs/openapi.yaml`. When an endpoint changes, its descrip
 Verified by hand, not by automated tests:
 
 - The OpenAPI document validates against the OpenAPI specification.
-- `GET /docs` and `GET /openapi.yaml` return 200 on a running server with no cookie.
+- `GET /openapi.yaml` and `GET /docs/` return 200 on a running server with no cookie. `GET /docs` returns 301 to `/docs/`.
 - In a browser: log in as the demo user in Swagger UI, then run `GET /media` and get 200.
 
 ## Edge cases
