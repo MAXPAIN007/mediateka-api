@@ -5,6 +5,7 @@ REST API for a personal list of books, movies, series and games. Express 5, Zod 
 ## Docs
 
 - `PRD.md`: read before changing behavior, adding a feature, or deciding what the product should do. It holds the business rules and the open questions.
+- `ROADMAP.md`: read when you choose the next task or need to know what is planned.
 
 ## Reuse before writing new code
 
